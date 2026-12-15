@@ -52,9 +52,19 @@ img,video{display:block;max-width:100%}
 .fl-dove img{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 4px rgba(0,30,120,.3));transform:rotate(-70deg)}
 @media(max-width:1100px){#flight{left:4px;width:32px}.fl-end{width:32px}.fl-end .ic{width:26px;height:26px;padding:4px}.fl-end em{display:none}.fl-line{left:15px;top:44px;bottom:36px}.fl-dove{width:30px}.band,.hero,.logos{padding-left:44px!important}}
 .logos{background:#fff;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px clamp(18px,3vw,40px);padding:14px max(5vw,20px);border-bottom:1px solid #e6edf5}
-.logos img{height:36px;width:auto}
-.logos .moa{height:40px}
-@media(max-width:700px){.logos{gap:12px 22px}.logos img{height:28px}.logos .moa{height:32px}}
+.logos img,.trio img{object-fit:contain}
+.lg-partner0{height:35px!important;width:147px!important}
+@media(max-width:700px){.lg-partner0{height:26px!important;width:111px!important}}
+.lg-partner1{height:40px!important;width:131px!important}
+@media(max-width:700px){.lg-partner1{height:30px!important;width:99px!important}}
+.lg-partner2{height:27px!important;width:190px!important}
+@media(max-width:700px){.lg-partner2{height:21px!important;width:142px!important}}
+.lg-partner3{height:35px!important;width:150px!important}
+@media(max-width:700px){.lg-partner3{height:26px!important;width:113px!important}}
+.lg-moa{height:34px!important;width:151px!important}
+@media(max-width:700px){.lg-moa{height:26px!important;width:113px!important}}
+
+@media(max-width:700px){.logos{gap:12px 18px}}
 </style>
 <div id="flight" aria-hidden="true">
   <div class="fl-end fl-top"><svg class="ic" viewBox="0 0 32 32"><path d="M2 26 11 12l5 7 4-5 10 12Z" fill="#002aba"/><circle cx="23" cy="8" r="3" fill="#9cdcf9"/></svg><em>מיזורם ומניפור</em></div>
@@ -64,11 +74,11 @@ img,video{display:block;max-width:100%}
 <div class="fl-dove" id="dove" aria-hidden="true"><img src="img/dove-blue.png" alt=""></div>
 
 <header class="logos" aria-label="שותפים">
-  <img src="img/partner0.png" alt="הסוכנות היהודית לארץ ישראל">
-  <img class="moa" src="img/moa.png" alt="משרד העלייה והקליטה">
-  <img src="img/partner3.png" alt="הפדרציות היהודיות של צפון אמריקה">
-  <img src="img/partner1.png" alt="ההסתדרות הציונית העולמית">
-  <img src="img/partner2.png" alt="קרן היסוד">
+  <img class="lg-partner0" src="img/partner0.png" alt="הסוכנות היהודית לארץ ישראל">
+  <img class="lg-moa" src="img/moa.png" alt="משרד העלייה והקליטה">
+  <img class="lg-partner3" src="img/partner3.png" alt="הפדרציות היהודיות של צפון אמריקה">
+  <img class="lg-partner1" src="img/partner1.png" alt="ההסתדרות הציונית העולמית">
+  <img class="lg-partner2" src="img/partner2.png" alt="קרן היסוד">
 </header>
 
 <style>
@@ -229,7 +239,7 @@ img,video{display:block;max-width:100%}
 .funnel{display:grid;gap:14px;margin:48px auto 0;max-width:820px;width:100%;text-align:start}
 .fn{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:14px;align-items:center}
 .fn .tr{height:50px;background:var(--track);border-radius:12px;overflow:hidden}
-.fn .f{height:100%;width:0;border-radius:12px;background:var(--blue);display:flex;align-items:center;padding-inline-start:16px;color:#fff;font:800 26px "Barlow Condensed",Heebo,sans-serif;white-space:nowrap;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.fn .f{height:100%;width:0;min-width:fit-content;padding-inline-end:16px;border-radius:12px;background:var(--blue);display:flex;align-items:center;padding-inline-start:16px;color:#fff;font:800 26px "Barlow Condensed",Heebo,sans-serif;white-space:nowrap;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
 .fn.s .f{background:var(--sky);color:#0a1a6b}.fn.h .f{background:var(--hi)}
 .fn span{font-size:15px;color:var(--soft);line-height:1.3}
 .note{max-width:62ch;margin:26px auto 0;border-inline-start:4px solid var(--sky);padding-inline-start:16px;color:var(--soft);text-align:start}
@@ -305,7 +315,8 @@ img,video{display:block;max-width:100%}
 .cmp .tg{position:absolute;top:14px;background:rgba(10,26,107,.8);color:#fff;font-weight:700;font-size:14px;padding:5px 12px;border-radius:99px;pointer-events:none;transition:opacity .3s}
 .cmp .tl{left:14px}.cmp .tr{right:14px}.cmp .tg.hide{opacity:0}
 .gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 12px;margin-top:clamp(28px,4vw,48px);width:100%}
-.gal img{flex:0 0 auto;height:min(52vh,420px);width:auto;border-radius:18px;scroll-snap-align:start}
+.gal img{flex:0 0 auto;height:min(52vh,420px);width:auto;max-width:none;border-radius:18px;scroll-snap-align:start}
+@media(max-width:700px){.gal img{height:62vw;width:auto;max-width:86vw;object-fit:cover}}
 .gnav{display:flex;gap:10px;margin-top:10px}
 .gnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--blue);background:transparent;color:var(--blue);font:inherit;font-size:22px;font-weight:800;cursor:pointer;transition:background .3s,color .3s}
 .gnav button:hover,.gnav button:focus-visible{background:var(--blue);color:#fff;outline:none}
@@ -471,8 +482,7 @@ img,video{display:block;max-width:100%}
 .plan-h.in .n3,html:not(.js) .n3{color:var(--blue)}
 .thanks{margin-top:clamp(28px,4vw,44px);font-size:clamp(19px,2vw,24px);font-weight:500;max-width:56ch}
 .trio{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px clamp(26px,4vw,52px);background:#fff;border-radius:24px;padding:20px 22px;margin-top:clamp(32px,5vw,56px)}
-.trio img{height:36px;width:auto}.trio .moa{height:40px}
-@media(max-width:700px){.trio img{height:28px}.trio .moa{height:32px}}
+
 .endv{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:clamp(36px,5vw,60px)}
 .lock{display:grid;grid-template-columns:auto auto;align-items:end;column-gap:10px;font-family:"Barlow Condensed",Heebo,sans-serif;font-weight:800;line-height:.82;margin-top:90px}
 .lock .w1{font-size:clamp(70px,9vw,112px);color:var(--hi)}
@@ -486,11 +496,11 @@ img,video{display:block;max-width:100%}
   <div class="wrap">
     <div class="plan-h rv"><div class="n3">3</div><div><h2>ממשיכים לגל השלישי</h2><p class="lead">ההיערכות ל-600 העולים הבאים כבר החלה, והגל צפוי לצאת לדרך בעוד כחצי שנה.</p></div></div>
     <div class="trio rv">
-      <img src="img/partner0.png" alt="הסוכנות היהודית לארץ ישראל">
-      <img class="moa" src="img/moa.png" alt="משרד העלייה והקליטה">
-      <img src="img/partner3.png" alt="הפדרציות היהודיות של צפון אמריקה">
-      <img src="img/partner1.png" alt="ההסתדרות הציונית העולמית">
-      <img src="img/partner2.png" alt="קרן היסוד">
+      <img class="lg-partner0" src="img/partner0.png" alt="הסוכנות היהודית לארץ ישראל">
+      <img class="lg-moa" src="img/moa.png" alt="משרד העלייה והקליטה">
+      <img class="lg-partner3" src="img/partner3.png" alt="הפדרציות היהודיות של צפון אמריקה">
+      <img class="lg-partner1" src="img/partner1.png" alt="ההסתדרות הציונית העולמית">
+      <img class="lg-partner2" src="img/partner2.png" alt="קרן היסוד">
     </div>
     <div class="endv"><div class="lock" dir="ltr" role="img" aria-label="Wings of Dawn, מבצע כנפי שחר"><span class="w1">WING<span class="sl">S<span class="tgt" id="tgt"></span></span></span><span class="of">OF</span><span class="w2">DAWN</span></div><div class="lsub">מבצע כנפי שחר | שיבתם של בני מנשה לישראל</div></div>
   </div>
