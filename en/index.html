@@ -119,7 +119,7 @@ img,video{display:block;max-width:100%}
       </svg>
       <div class="land">
         <div><b class="bn" data-to="1200" data-pre="~">~1,200</b><span>olim landed in Israel in 2026</span></div>
-        <div><b class="bn">2</b><span>waves: April–May and November</span></div>
+        <div><b class="bn">2</b><span>waves: April-May and November</span></div>
       </div>
     </div>
   </div>
@@ -175,7 +175,7 @@ img,video{display:block;max-width:100%}
       <div class="kpi o rv"><div class="n num" data-to="1200" data-pre="~">~1,200</div><div class="t">olim arrived in Israel in 2026, in two waves of about 600</div></div>
       <div class="kpi rv"><div class="n num" data-to="3">3</div><div class="t">rabbinical delegations to Mizoram: in December, May and November</div></div>
       <div class="kpi rv"><div class="n num" data-to="5500" data-pre="~">~5,500</div><div class="t">candidates interviewed across the three delegations</div></div>
-      <div class="kpi rv"><div class="n num" data-to="4500" data-pre="~">~4,500</div><div class="t">candidates found eligible for aliyah</div></div>
+      <div class="kpi rv"><div class="n num" data-to="4500" data-pre="~">~4,500</div><div class="t">candidates found suitable for aliyah</div></div>
     </div>
   </div>
 </section>
@@ -199,7 +199,7 @@ img,video{display:block;max-width:100%}
     <p class="rv">In early November, the third and final rabbinical delegation set out for Mizoram. Over six days of interviews, candidates from all the communities came to the site in Mizoram, many of them from Manipur.</p>
     <div class="bigs rv">
       <div><b class="num" data-to="2200" data-pre="~">~2,200</b><span>interviewed by the delegation</span></div>
-      <div class="s"><b class="num" data-to="1900" data-pre="~">~1,900</b><span>found eligible for aliyah</span></div>
+      <div class="s"><b class="num" data-to="1900" data-pre="~">~1,900</b><span>found suitable for aliyah</span></div>
     </div>
   </div>
 </section>
@@ -474,11 +474,36 @@ img,video{display:block;max-width:100%}
 .js .path li{opacity:0;transform:translateY(24px) scale(.9);transition:opacity .7s ease,transform .8s cubic-bezier(.3,1.5,.5,1)}
 .js .path.in li{opacity:1;transform:none}
 @media(max-width:760px){.path{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;max-width:420px;margin-inline:auto}.path::before{display:none}.path .dot{width:76px;height:76px}}
+.fw{margin-top:clamp(30px,4vw,48px);padding-bottom:clamp(40px,5.5vw,64px);border-bottom:1px solid rgba(156,220,249,.28);margin-bottom:clamp(12px,2vw,24px)}
+.fw h3{color:#fff;font-size:clamp(21px,2.2vw,27px);font-weight:800}
+.fws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:20px}
+.fws>div{border-top:3px solid rgba(156,220,249,.45);padding-top:14px}
+.fws b{display:block;font:800 clamp(52px,6vw,76px)/.92 "Barlow Condensed",Heebo,sans-serif;font-variant-numeric:tabular-nums;color:#9cdcf9;white-space:nowrap}
+.fws span{display:block;margin-top:10px;color:#cfe2ff;font-size:15px;line-height:1.4}
+.pills{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.pills li{border:1px solid rgba(156,220,249,.7);color:#fff;border-radius:99px;padding:6px 15px;font-size:15px;font-weight:500;line-height:1.35}
+.fw .lead{margin-top:20px}
+@media(max-width:760px){.fws{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}}
 </style>
 <section class="band msg" id="journey-s">
   <div class="wrap">
     <h2 class="rv">The First Wave Is Already in the Communities. <em>The Second Wave Is Just Beginning.</em></h2>
     <p class="lead rv">Olim from the first group have completed their time at the absorption centers and moved to communities across the country, supported by the Ministry of Aliyah and Integration, local authorities and Jewish Agency programs. The second-wave olim are now starting out on the same path:</p>
+    <div class="fw">
+      <h3 class="rv">The first wave's first year</h3>
+      <div class="fws rv">
+        <div><b data-to="202">202</b><span>children and youth joined the education system</span></div>
+        <div><b data-to="386">386</b><span>adults studied Hebrew in ulpan</span></div>
+        <div><b data-to="18">18</b><span>olim joined an employment program with Elbit, a leading Israeli technology company</span></div>
+        <div><b data-to="70" data-suf="%">70%</b><span>moved to permanent housing in Nof HaGalil</span></div>
+      </div>
+      <ul class="pills rv">
+        <li>15 women in a cosmetics course</li>
+        <li>6 young people in an IDF preparation program</li>
+        <li>3 enrolled in Ulpan Etzion in Jerusalem</li>
+      </ul>
+      <p class="lead rv">After completing their conversion, the families moved to permanent housing in October and November, in Nof HaGalil, Acre, Ma'alot and Tiberias, and each family received furniture and household appliances.</p>
+    </div>
   </div>
   <div class="wrap"><ol class="path" id="journey"></ol></div>
 </section>
@@ -544,7 +569,7 @@ $('fls').innerHTML=F.map(([d,n])=>`<div class="row${n>100?' hi':''}"><div class=
 $('stages').innerHTML=[['First delegation','~3,000','December 2025'],['Supplementary delegation','~250','May 2026'],['Final delegation','~2,200','November 2026']].map((x,i)=>`<li style="transition-delay:${i*180}ms"><div class="snum">${i+1}</div><h3>${x[0]}</h3><p class="sw">${x[1]}</p><p class="sd">${x[2]}</p></li>`).join('');
 
 /* funnel */
-const FU=[['~5,500','candidates interviewed across the three delegations',100,''],['~4,500','candidates found eligible for aliyah',82,'h'],['~1,200','already in Israel',22,'s'],['~3,300','the next aliyah potential',60,'']];
+const FU=[['~5,500','candidates interviewed across the three delegations',100,''],['~4,500','candidates found suitable for aliyah',82,'h'],['~1,200','already in Israel',22,'s'],['~3,300','the next aliyah potential',60,'']];
 $('funnel').innerHTML=FU.map(([n,t,w,k])=>`<div class="fn ${k}"><div class="tr"><div class="f" data-w="${w}"><b>${n}</b></div></div><span>${t}</span></div>`).join('');
 
 /* ages */
@@ -556,7 +581,7 @@ const ico={
  parent:`<g transform="translate(0 0)">${body}</g><g transform="translate(26 38) scale(.5)">${body}</g>`,
  adult:`<g transform="translate(8 0)">${body}</g>`,
  senior:`<g transform="translate(2 2) rotate(4 15 78)">${body}</g><path d="M30 40 Q30 34 34 34 M34 34 V78" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/>`};
-const AG=[['Ages 0–5','Toddlers',55,'baby',1],['Ages 6–17','School age',163,'kid',1],['Ages 18–29','Young adults',148,'young'],['Ages 30–49','Parents',154,'parent'],['Ages 50–64','Adults',54,'adult'],['Ages 65+','Seniors',35,'senior']];
+const AG=[['Ages 0-5','Toddlers',55,'baby',1],['Ages 6-17','School age',163,'kid',1],['Ages 18-29','Young adults',148,'young'],['Ages 30-49','Parents',154,'parent'],['Ages 50-64','Adults',54,'adult'],['Ages 65+','Seniors',35,'senior']];
 $('ages').insertAdjacentHTML('beforeend',AG.map(([l,s,n,ic,k])=>`<div class="ag${k?' k':''}"><svg viewBox="0 0 44 80" fill="${k?'#1287e0':'#002aba'}" style="color:${k?'#1287e0':'#002aba'}" aria-hidden="true">${ico[ic]}</svg><div class="lb">${l}</div><div class="tr"><div class="f" data-w="${n/163*100}"></div></div><div class="v">${n}</div><div class="p">${Math.round(n/609*100)}%</div></div>`).join(''));
 
 /* journey */
@@ -580,7 +605,7 @@ $('journey').innerHTML=[['talk','Hebrew','Ulpan classes are opening'],['school',
 
 /* count up + reveal */
 const count=el=>{const to=+el.dataset.to,pre=el.dataset.pre||'',t0=performance.now(),dur=1500;
-  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=pre+fmt(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=pre+fmt(to*e)+(el.dataset.suf||'');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 const grow=el=>requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.f').forEach((f,i)=>{f.style.transitionDelay=(motion?i*110:0)+'ms';const lb=f.querySelector('b');f.style.width=lb?`max(${f.dataset.w}%, ${Math.ceil(lb.offsetWidth)+32}px)`:f.dataset.w+'%'})));
 const play=el=>{el.classList.add('in');
   if(motion)el.querySelectorAll('[data-to]').forEach(count);
@@ -594,7 +619,7 @@ const stageTick=()=>{let idx=0;
   stLis.forEach((li,i)=>li.classList.toggle('act',i===idx));
   const a=stLis[idx];if(a){hl.style.width=a.offsetWidth+'px';hl.style.height=a.offsetHeight+'px';hl.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`}};
 addEventListener('scroll',stageTick,{passive:true});addEventListener('resize',stageTick);stageTick();
-if(motion)document.querySelectorAll('[data-to]').forEach(n=>n.textContent=(n.dataset.pre||'')+'0');
+if(motion)document.querySelectorAll('[data-to]').forEach(n=>n.textContent=(n.dataset.pre||'')+'0'+(n.dataset.suf||''));
 if(!motion){blocks.forEach(play)}
 else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play(e.target);io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -8% 0px'});
   blocks.forEach(b=>io.observe(b));

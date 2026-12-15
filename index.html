@@ -476,11 +476,36 @@ img,video{display:block;max-width:100%}
 .js .path li{opacity:0;transform:translateY(24px) scale(.9);transition:opacity .7s ease,transform .8s cubic-bezier(.3,1.5,.5,1)}
 .js .path.in li{opacity:1;transform:none}
 @media(max-width:760px){.path{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;max-width:420px;margin-inline:auto}.path::before{display:none}.path .dot{width:76px;height:76px}}
+.fw{margin-top:clamp(30px,4vw,48px);padding-bottom:clamp(40px,5.5vw,64px);border-bottom:1px solid rgba(156,220,249,.28);margin-bottom:clamp(12px,2vw,24px)}
+.fw h3{color:#fff;font-size:clamp(21px,2.2vw,27px);font-weight:800}
+.fws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:20px}
+.fws>div{border-top:3px solid rgba(156,220,249,.45);padding-top:14px}
+.fws b{display:block;font:800 clamp(52px,6vw,76px)/.92 "Barlow Condensed",Heebo,sans-serif;font-variant-numeric:tabular-nums;color:#9cdcf9;white-space:nowrap}
+.fws span{display:block;margin-top:10px;color:#cfe2ff;font-size:15px;line-height:1.4}
+.pills{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.pills li{border:1px solid rgba(156,220,249,.7);color:#fff;border-radius:99px;padding:6px 15px;font-size:15px;font-weight:500;line-height:1.35}
+.fw .lead{margin-top:20px}
+@media(max-width:760px){.fws{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}}
 </style>
 <section class="band msg" id="journey-s">
   <div class="wrap">
     <h2 class="rv">הגל הראשון כבר בקהילות. <em>הגל השני רק מתחיל.</em></h2>
     <p class="lead rv">עולי הקבוצה הראשונה סיימו את תקופת מרכזי הקליטה ועברו לקהילות ברחבי הארץ, בליווי משרד העלייה והקליטה, הרשויות המקומיות ותכניות הסוכנות היהודית. עולי הגל השני מתחילים עכשיו את אותה הדרך:</p>
+    <div class="fw">
+      <h3 class="rv">השנה הראשונה של הגל הראשון</h3>
+      <div class="fws rv">
+        <div><b data-to="202">202</b><span>ילדים ובני נוער שולבו במסגרות החינוך</span></div>
+        <div><b data-to="386">386</b><span>מבוגרים למדו עברית באולפן</span></div>
+        <div><b data-to="18">18</b><span>עולים נקלטו בתכנית תעסוקה עם אלביט</span></div>
+        <div><b data-to="70" data-suf="%">70%</b><span>עברו לדיור קבע בנוף הגליל</span></div>
+      </div>
+      <ul class="pills rv">
+        <li>15 עולות בקורס קוסמטיקה</li>
+        <li>6 צעירים בתכנית הכנה לצה"ל</li>
+        <li>3 נרשמו לאולפן עציון בירושלים</li>
+      </ul>
+      <p class="lead rv">לאחר השלמת הגיור עברו המשפחות באוקטובר ובנובמבר לדיור קבע בנוף הגליל, בעכו, במעלות ובטבריה, וכל משפחה קיבלה ריהוט ומוצרי חשמל.</p>
+    </div>
   </div>
   <div class="wrap"><ol class="path" id="journey"></ol></div>
 </section>
@@ -583,7 +608,7 @@ $('journey').innerHTML=[['talk','עברית','האולפנים נפתחים'],['
 
 /* count up + reveal */
 const count=el=>{const to=+el.dataset.to,pre=el.dataset.pre||'',t0=performance.now(),dur=1500;
-  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=pre+fmt(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=pre+fmt(to*e)+(el.dataset.suf||'');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 const grow=el=>requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.f').forEach((f,i)=>{f.style.transitionDelay=(motion?i*110:0)+'ms';const lb=f.querySelector('b');f.style.width=lb?`max(${f.dataset.w}%, ${Math.ceil(lb.offsetWidth)+32}px)`:f.dataset.w+'%'})));
 const play=el=>{el.classList.add('in');
   if(motion)el.querySelectorAll('[data-to]').forEach(count);
@@ -597,7 +622,7 @@ const stageTick=()=>{let idx=0;
   stLis.forEach((li,i)=>li.classList.toggle('act',i===idx));
   const a=stLis[idx];if(a){hl.style.width=a.offsetWidth+'px';hl.style.height=a.offsetHeight+'px';hl.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`}};
 addEventListener('scroll',stageTick,{passive:true});addEventListener('resize',stageTick);stageTick();
-if(motion)document.querySelectorAll('[data-to]').forEach(n=>n.textContent=(n.dataset.pre||'')+'0');
+if(motion)document.querySelectorAll('[data-to]').forEach(n=>n.textContent=(n.dataset.pre||'')+'0'+(n.dataset.suf||''));
 if(!motion){blocks.forEach(play)}
 else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play(e.target);io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -8% 0px'});
   blocks.forEach(b=>io.observe(b));
